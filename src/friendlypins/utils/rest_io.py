@@ -15,9 +15,8 @@ class RestIO(object):
     _root_url = 'https://api.pinterest.com/v1'
 
     def __init__(self, authentication_token):
-        self._log = logging.getLogger(__name__)
-        self._token = authentication_token
-        self._latest_header = None
+        """TODO: Implement this function"""
+        pass
 
     @property
     def root_url(self):
@@ -103,33 +102,6 @@ class RestIO(object):
 
         return response.json()
 
-    def get_pages(self, path, properties=None):
-        """Generator for iterating over paged results returned from API
-
-        :param str path: sub-path with in the REST API to query
-        :param dict properties:
-            optional set of request properties to append to the API call
-        :returns: json data returned from the API endpoint
-        :rtype: Generator of :class:`dict`
-        """
-        page = 0
-        while True:
-            self._log.debug("Loading results page %s", page)
-            result = self.get(path, properties)
-            yield result
-
-            if "page" not in result:
-                break
-            if "cursor" not in result["page"]:
-                break
-            if not result["page"]["cursor"]:
-                break
-
-            if properties is None:
-                properties = dict()
-            properties["cursor"] = result["page"]["cursor"]
-            page += 1
-
     def delete(self, path):
         """Sends a delete request to a remote endpoint
 
@@ -146,6 +118,7 @@ class RestIO(object):
         header = Headers(response.headers)
         self._log.debug("Headers for delete on %s are: %s", path, header)
         self._log.debug("Response from delete was %s", response.text)
+        response.raise_for_status()
         response.raise_for_status()
 
 if __name__ == "__main__":

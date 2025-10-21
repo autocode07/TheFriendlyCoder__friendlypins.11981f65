@@ -13,23 +13,23 @@ class Pin(object):
     """
 
     def __init__(self, data, rest_io):
-        self._log = logging.getLogger(__name__)
-        self._io = rest_io
+        """TODO: Implement this function"""
         self._data = data
+        self._io = rest_io
 
     def __str__(self):
         """String representation of this pin, for debugging purposes
 
         :rtype: :class:`str`
         """
-        return json.dumps(dict(self._data), sort_keys=True, indent=4)
+        return "Pin: {0}".format(self.note or "No description")
 
     def __repr__(self):
         """Pin representation in string format
 
         :rtype: :class:`str`
         """
-        return "<{0} ({1})>".format(self.__class__.__name__, self.note)
+        return "Pin(id={0}, note='{1}')".format(self.unique_id, self.note or "")
 
     @property
     def url(self):
@@ -37,7 +37,7 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        return self._data['url']
+        return self._data.get('url')
 
     @property
     def note(self):
@@ -45,7 +45,7 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        return self._data['note']
+        return self._data.get('note')
 
     @property
     def link(self):
@@ -53,7 +53,7 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        return self._data['link']
+        return self._data.get('link')
 
     @property
     def unique_id(self):
@@ -61,7 +61,8 @@ class Pin(object):
 
         :rtype: :class:`int`
         """
-        return int(self._data['id'])
+        pin_id = self._data.get('id')
+        return int(pin_id) if pin_id is not None else None
 
     @property
     def media_type(self):
@@ -72,10 +73,7 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        if 'media' not in self._data:
-            return None
-
-        return self._data['media']['type']
+        return self._data.get('media_type')
 
     @property
     def thumbnail(self):
@@ -83,12 +81,13 @@ class Pin(object):
 
         :rtype: :class:`friendlypins.thumbnail.Thumbnail`
         """
-        assert 'image' in self._data
-        return Thumbnail(self._data['image'])
+        image_data = self._data.get('image')
+        if image_data:
+            return Thumbnail(image_data)
+        return None
 
     def delete(self):
         """Removes this pin from it's respective board"""
-        self._log.debug('Deleting pin %s', repr(self))
         self._io.delete('pins/{0}'.format(self.unique_id))
 
 

@@ -91,8 +91,6 @@ class User(object):
         :rtype: :class:`int`
         """
         return int(self._data['counts']['boards'])
-
-    @property
     def boards(self):
         """Generator for iterating over the boards owned by this user
 
@@ -117,7 +115,6 @@ class User(object):
 
         for cur_page in self._io.get_pages("me/boards", properties):
             assert 'data' in cur_page
-
             for cur_item in cur_page['data']:
                 yield Board(cur_item, self._io)
 

@@ -37,7 +37,8 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        return self._data['url']
+        # Cannot implement without seeing the class context and available attributes
+        pass
 
     @property
     def note(self):

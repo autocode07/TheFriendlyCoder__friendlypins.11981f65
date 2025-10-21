@@ -15,8 +15,9 @@ class RestIO(object):
     _root_url = 'https://api.pinterest.com/v1'
 
     def __init__(self, authentication_token):
-        self._log = logging.getLogger(__name__)
+        """TODO: Implement this function"""
         self._token = authentication_token
+        self._log = logging.getLogger(__name__)
         self._latest_header = None
 
     @property

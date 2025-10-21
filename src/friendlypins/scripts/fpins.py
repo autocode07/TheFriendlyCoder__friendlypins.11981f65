@@ -23,16 +23,8 @@ def _edit_board(args):
     :returns: zero on success, non-zero on failure
     :rtype: :class:`int`
     """
-    log = logging.getLogger(__name__)
-    if args.delete:
-        log.debug("Deleting board %s", args.board_name)
-        return delete_board(args.token, args.board_name)
-    if args.create:
-        log.debug("Creating board %s", args.board_name)
-        return create_board(args.token, args.board_name)
-
-    log.error("Unsupported board edit option")
-    return 1
+    """TODO: Implement this function"""
+    pass
 
 def _check_rate_refresh(args):
     """Callback for checking when the next rate limite renewal is to occur

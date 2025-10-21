@@ -43,7 +43,8 @@ class Headers(object):
 
         :rtype: :class:`int`
         """
-        return int(self._data['X-Ratelimit-Remaining'])
+        """TODO: Implement this function"""
+        pass
 
     @property
     def percent_rate_remaining(self):

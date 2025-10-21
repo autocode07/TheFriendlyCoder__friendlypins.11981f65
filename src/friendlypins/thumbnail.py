@@ -12,15 +12,16 @@ class Thumbnail(object):
     """
 
     def __init__(self, data):
-        self._log = logging.getLogger(__name__)
-        self._data = data
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         """String representation of this thumbnail, for debugging purposes
 
         :rtype: :class:`str`
         """
-        return json.dumps(dict(self._data), sort_keys=True, indent=4)
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         """Thumbnail representation in string format

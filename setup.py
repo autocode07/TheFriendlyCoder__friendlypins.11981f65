@@ -33,24 +33,8 @@ def load_console_scripts(project):
         list of shell scripts exposed by this project. Produces an empty
         list if there are no shell scripts supported by the project.
     """
-    scripts_path = os.path.join(project, 'scripts')
-    if not os.path.exists(scripts_path):
-        return []
-
-    scripts_namespace = "{0}.scripts".format(project)
-    retval = []
-
-    py_scripts = os.listdir(scripts_path)
-    for py_file in py_scripts:
-        file_parts = os.path.splitext(py_file)
-        if file_parts[1] == ".py" and file_parts[0] != '__init__':
-            script_config = "{0}={1}.{0}:main".format(
-                file_parts[0],
-                scripts_namespace
-            )
-            retval.append(script_config)
-
-    return retval
+    """TODO: Implement this function"""
+    pass
 
 
 def _verify_src_version(version):

@@ -37,7 +37,8 @@ class Pin(object):
 
         :rtype: :class:`str`
         """
-        return self._data['url']
+        """TODO: Implement this function"""
+        pass
 
     @property
     def note(self):

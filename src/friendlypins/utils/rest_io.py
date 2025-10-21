@@ -4,7 +4,7 @@ import requests
 from friendlypins.headers import Headers
 
 
-class RestIO(object):
+class RestIO():
     """Interface for low level REST API interactions
 
     :param str authentication_token:
@@ -15,9 +15,8 @@ class RestIO(object):
     _root_url = 'https://api.pinterest.com/v1'
 
     def __init__(self, authentication_token):
-        self._log = logging.getLogger(__name__)
-        self._token = authentication_token
-        self._latest_header = None
+        """TODO: Implement this function"""
+        pass
 
     @property
     def root_url(self):

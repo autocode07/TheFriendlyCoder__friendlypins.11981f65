@@ -129,16 +129,8 @@ def create_board(api_token, board_name):
     :returns: 0 if the board was created, otherwise an error code is returned
     :rtype: :class:`int`
     """
-    log = logging.getLogger(__name__)
-    obj = API(api_token)
-    user = obj.user
-
-    result = user.create_board(board_name)
-
-    if result.name != board_name:
-        log.error("Unable to create board %s", board_name)
-        return 1
-    return 0
+    """TODO: Implement this function"""
+    pass
 
 def check_rate_limit(api_token):
     """Checks to see when the next rate limit renewal is to occur

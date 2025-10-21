@@ -29,10 +29,8 @@ class User(object):
 
         :rtype: :class:`str`
         """
-        return "<{0} ({1} {2})>".format(
-            self.__class__.__name__,
-            self.first_name,
-            self.last_name)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def unique_id(self):
